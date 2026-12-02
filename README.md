@@ -18,7 +18,7 @@ Posts:
     - id : uuid
     - content : LongText
     - image : LongText
-    - date : LongText
+    - date : DateTime
     - id_user : ref(User en 1:N)
 
 Likes: (Rel N:M User-Post)
