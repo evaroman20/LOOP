@@ -13,9 +13,12 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 from pathlib import Path
 from urllib.parse import urlparse, parse_qsl
 import os
-from dotenv import load_dotenv
 
-load_dotenv()
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -28,9 +31,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-ern1ygxq%^y_^#t&1kd6w0+=)tx(ng#fd-j!(@-5qxs^9j+zjd'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.getenv("DEBUG", "False").lower() in ("true")
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["*.vercel.app", "localhost", "127.0.0.1"]
 
 
 # Application definition
