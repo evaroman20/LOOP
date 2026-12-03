@@ -1,3 +1,14 @@
 from django.contrib import admin
+from .models import Profile, Character, Post, Like, Comment, Message
 
-# Register your models here.
+@admin.register(Character)
+class CharacterAdmin(admin.ModelAdmin):
+    list_display = ("name", "race", "character_class", "level", "rango_aventurero", "is_public", "user")
+
+
+admin.site.register(Profile)
+admin.site.register(Post)
+admin.site.register(Like)
+admin.site.register(Comment)
+admin.site.register(Message)
+

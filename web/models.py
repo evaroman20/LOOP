@@ -15,9 +15,9 @@ class Profile(models.Model):
 class Character(models.Model):
     id = models.UUIDField(primary_key = True, default = uuid.uuid4, editable = False)
     user = models.ForeignKey(User, on_delete = models.CASCADE)
-    name = models.CharField(max_length = 100).capitalize()
-    race = models.CharField(max_length = 50).capitalize()
-    Character_class = models.CharField(max_length = 50).capitalize()
+    name = models.CharField(max_length = 100)
+    race = models.CharField(max_length = 50)
+    character_class = models.CharField(max_length = 50)
     level = models.IntegerField(default = 1)
     backstory = models.TextField(blank = True, default = "")
     avatar = models.TextField(blank = True, default = "")
@@ -41,7 +41,7 @@ class Character(models.Model):
         return "Leyenda del Crítico"
 
     def __str__(self):
-        return f"{self.name}, {self.race} {self.Character_class} de Nv.{self.level} {(self.rango_aventurero)}."
+        return f"{self.name}, {self.race} {self.character_class} de Nv.{self.level} {(self.rango_aventurero)}."
 
 class Post(models.Model):
     id = models.UUIDField(primary_key = True, default = uuid.uuid4, editable = False)
@@ -49,7 +49,7 @@ class Post(models.Model):
     image = models.TextField(blank = True, null = True)
     created_at = models.DateTimeField(auto_now = True)
     user = models.ForeignKey(User, on_delete = models.CASCADE)
-    character = models.ForeignKey(Character, on_delete = models.SET_NULL, null = True, blanck = True)
+    character = models.ForeignKey(Character, on_delete = models.SET_NULL, null = True, blank = True)
 
     def __str__(self):
         return f"Crónica de {self.user.username} ({self.date.strftime("%d/%m/%Y")})."
@@ -80,8 +80,8 @@ class Message(models.Model):
     id = models.UUIDField(primary_key = True, default = uuid.uuid4, editable = False)
     content = models.TextField(blank = True, default = "")
     created_at = models.DateTimeField(auto_now = True)
-    sender = models.ForeignKey(User, on_delete = models.CASCADE)
-    receiver = models.ForeignKey(User, on_delete = models.CASCADE)
+    sender = models.ForeignKey(User, on_delete = models.CASCADE, related_name="mensajes_enviados")
+    receiver = models.ForeignKey(User, on_delete = models.CASCADE, related_name="mensajes_recibidos")
 
     def __str__(self):
         return f"Susurro de {self.sender.username} a {self.receiver.username}."

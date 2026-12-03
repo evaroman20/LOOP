@@ -59,7 +59,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-ROOT_URLCONF = 'loop_core.urls'
+ROOT_URLCONF = 'roll_&_post_core.urls'
 
 TEMPLATES = [
     {
@@ -76,7 +76,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'loop_core.wsgi.application'
+WSGI_APPLICATION = 'roll_&_post_core.wsgi.application'
 
 
 # Database
